@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecurePass Analyzer</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+        background: #0f172a;
+            color: white;
+                display: flex;
+                    justify-content: center;
+                        padding: 20px;
+                        }
+
+                        .container {
+                            width: 100%;
+                                max-width: 500px;
+                                    background: #111827;
+                                        padding: 20px;
+                                            border-radius: 12px;
+                                                box-shadow: 0 0 10px #000;
+                                                }
+
+                                                h2 {
+                                                    text-align: center;
+                                                        color: #38bdf8;
+                                                        }
+
+                                                        input {
+                                                            width: 100%;
+                                                                padding: 10px;
+                                                                    margin-top: 10px;
+                                                                        border-radius: 8px;
+                                                                            border: none;
+                                                                            }
+
+                                                                            button {
+                                                                                width: 100%;
+                                                                                    padding: 10px;
+                                                                                        margin-top: 10px;
+                                                                                            border: none;
+                                                                                                border-radius: 8px;
+                                                                                                    cursor: pointer;
+                                                                                                        font-weight: bold;
+                                                                                                        }
+
+                                                                                                        .btn {
+                                                                                                            background: #38bdf8;
+                                                                                                                color: black;
+                                                                                                                }
+
+                                                                                                                .btn2 {
+                                                                                                                    background: #22c55e;
+                                                                                                                    }
+
+                                                                                                                    .btn3 {
+                                                                                                                        background: #f97316;
+                                                                                                                        }
+
+                                                                                                                        .result {
+                                                                                                                            margin-top: 15px;
+                                                                                                                                padding: 10px;
+                                                                                                                                    background: #1f2937;
+                                                                                                                                        border-radius: 8px;
+                                                                                                                                        }
+
+                                                                                                                                        .bar {
+                                                                                                                                            height: 10px;
+                                                                                                                                                background: #374151;
+                                                                                                                                                    border-radius: 5px;
+                                                                                                                                                        overflow: hidden;
+                                                                                                                                                            margin-top: 5px;
+                                                                                                                                                            }
+
+                                                                                                                                                            .bar-fill {
+                                                                                                                                                                height: 100%;
+                                                                                                                                                                    width: 0%;
+                                                                                                                                                                        background: red;
+                                                                                                                                                                            transition: 0.3s;
+                                                                                                                                                                            }
+
+                                                                                                                                                                            .small {
+                                                                                                                                                                                font-size: 12px;
+                                                                                                                                                                                    color: #cbd5e1;
+                                                                                                                                                                                    }
+                                                                                                                                                                                    </style>
+                                                                                                                                                                                    </head>
+
+                                                                                                                                                                                    <body>
+
+                                                                                                                                                                                    <div class="container">
+                                                                                                                                                                                        <h2>🔐 SecurePass Analyzer</h2>
+
+                                                                                                                                                                                            <input type="text" id="password" placeholder="Enter password">
+
+                                                                                                                                                                                                <button class="btn" onclick="checkPassword()">Analyze Password</button>
+                                                                                                                                                                                                    <button class="btn2" onclick="generatePassword()">Generate Strong Password</button>
+                                                                                                                                                                                                        <button class="btn3" onclick="fakeBreachCheck()">Check Breach (Demo)</button>
+
+                                                                                                                                                                                                            <div class="result" id="output">Result will appear here...</div>
+
+                                                                                                                                                                                                                <div class="small">
+                                                                                                                                                                                                                        ⚠ Note: Breach check is simulated (no real API used in single file version)
+                                                                                                                                                                                                                            </div>
+                                                                                                                                                                                                                            </div>
+
+                                                                                                                                                                                                                            <script>
+                                                                                                                                                                                                                            function checkPassword() {
+                                                                                                                                                                                                                                let pass = document.getElementById("password").value;
+                                                                                                                                                                                                                                    let strength = 0;
+                                                                                                                                                                                                                                        let msg = [];
+
+                                                                                                                                                                                                                                            if (pass.length >= 8) strength += 25; else msg.push("Use at least 8 characters");
+                                                                                                                                                                                                                                                if (/[A-Z]/.test(pass)) strength += 25; else msg.push("Add uppercase letters");
+                                                                                                                                                                                                                                                    if (/[a-z]/.test(pass)) strength += 25; else msg.push("Add lowercase letters");
+                                                                                                                                                                                                                                                        if (/[0-9]/.test(pass)) strength += 15; else msg.push("Add numbers");
+                                                                                                                                                                                                                                                            if (/[^A-Za-z0-9]/.test(pass)) strength += 10; else msg.push("Add symbols");
+
+                                                                                                                                                                                                                                                                let color = "red";
+                                                                                                                                                                                                                                                                    let level = "Weak";
+
+                                                                                                                                                                                                                                                                        if (strength > 70) { color = "orange"; level = "Medium"; }
+                                                                                                                                                                                                                                                                            if (strength > 85) { color = "limegreen"; level = "Strong"; }
+
+                                                                                                                                                                                                                                                                                document.getElementById("output").innerHTML = `
+                                                                                                                                                                                                                                                                                        <b>Strength:</b> ${level} (${strength}%)<br>
+                                                                                                                                                                                                                                                                                                <div class="bar">
+                                                                                                                                                                                                                                                                                                            <div class="bar-fill" style="width:${strength}%; background:${color};"></div>
+                                                                                                                                                                                                                                                                                                                    </div>
+                                                                                                                                                                                                                                                                                                                            <br>
+                                                                                                                                                                                                                                                                                                                                    <b>Suggestions:</b><br>
+                                                                                                                                                                                                                                                                                                                                            ${msg.length ? msg.join("<br>") : "Great password!"}
+                                                                                                                                                                                                                                                                                                                                                `;
+                                                                                                                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                                                                                                                function generatePassword() {
+                                                                                                                                                                                                                                                                                                                                                    let chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789@#$%!&*";
+                                                                                                                                                                                                                                                                                                                                                        let pass = "";
+                                                                                                                                                                                                                                                                                                                                                            for (let i = 0; i < 12; i++) {
+                                                                                                                                                                                                                                                                                                                                                                    pass += chars[Math.floor(Math.random() * chars.length)];
+                                                                                                                                                                                                                                                                                                                                                                        }
+                                                                                                                                                                                                                                                                                                                                                                            document.getElementById("password").value = pass;
+                                                                                                                                                                                                                                                                                                                                                                                document.getElementById("output").innerHTML = "Generated a strong password ✔";
+                                                                                                                                                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                                                                                                                                                function fakeBreachCheck() {
+                                                                                                                                                                                                                                                                                                                                                                                    let pass = document.getElementById("password").value;
+                                                                                                                                                                                                                                                                                                                                                                                        let breached = ["123456", "password", "qwerty"];
+
+                                                                                                                                                                                                                                                                                                                                                                                            if (breached.includes(pass.toLowerCase())) {
+                                                                                                                                                                                                                                                                                                                                                                                                    document.getElementById("output").innerHTML =
+                                                                                                                                                                                                                                                                                                                                                                                                                "❌ This password is FOUND in common breaches!";
+                                                                                                                                                                                                                                                                                                                                                                                                                    } else {
+                                                                                                                                                                                                                                                                                                                                                                                                                            document.getElementById("output").innerHTML =
+                                                                                                                                                                                                                                                                                                                                                                                                                                        "✅ No breach found (demo check only)";
+                                                                                                                                                                                                                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                                                                                                                                                                                                                                            }
+                                                                                                                                                                                                                                                                                                                                                                                                                                            </script>
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                            </body>
+                                                                                                                                                                                                                                                                                                                                                                                                                                            </html>
+                                                                                                                                                                                                                                                                                                                                                                                                                                            
